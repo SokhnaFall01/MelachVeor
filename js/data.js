@@ -11,11 +11,11 @@ window.MV = window.MV || {};
 MV.SITE = {
   nom: "MELACH VE’OR",
   signature: "Des lectures pour nourrir la pensée, fortifier la foi et éclairer le monde.",
-  // Adresse de réception du formulaire de contact (à confirmer).
+  // Adresse de réception du formulaire de contact.
   emailContact: "melachveor@gmail.com",
-  // Facultatif : URL d'un service de formulaire (ex. Formspree).
-  // Laisser vide pour ouvrir la messagerie du visiteur.
-  formulaireEndpoint: "",
+  // Service d'envoi du formulaire (FormSubmit) : les messages arrivent directement dans la boîte Gmail.
+  // Laisser vide pour ouvrir la messagerie du visiteur à la place.
+  formulaireEndpoint: "https://formsubmit.co/ajax/melachveor@gmail.com",
   // Version test : affiche un bandeau « contenus provisoires ». Passer à false pour la mise en ligne officielle.
   versionTest: true
 };
@@ -81,326 +81,137 @@ MV.ENVIES = [
 */
 MV.LIVRES = [
   {
-    id: "les-fondements-du-christianisme",
-    titre: "Les Fondements du christianisme",
-    auteur: "C. S. Lewis",
-    annee: 1952,
-    theme: "chretiens",
-    envies: ["comprendre", "mediter"],
-    appreciation: 5,
-    libelle: "Lecture lumineuse",
-    niveau: "Accessible",
-    une: true,
-    resume: "Une présentation limpide et chaleureuse de la foi chrétienne, pensée pour le lecteur curieux comme pour le croyant.",
-    presentation: [
-      "Issu de causeries radiophoniques données à la BBC pendant la Seconde Guerre mondiale, ce livre expose avec une clarté remarquable ce que les chrétiens ont en commun, au-delà de leurs différences.",
-      "Avec humour et rigueur, C. S. Lewis part de l’expérience morale de chacun pour cheminer vers les grandes affirmations de la foi. Un classique qui continue d’accompagner ceux qui cherchent comme ceux qui croient."
-    ],
-    pourquoi: "Parce qu’il réconcilie l’intelligence et la foi, sans jargon, et qu’il offre des mots simples pour parler de l’essentiel.",
-    pourQui: "Celles et ceux qui découvrent la foi, ou qui veulent mieux en rendre compte."
-  },
-  {
-    id: "les-confessions",
-    titre: "Les Confessions",
-    auteur: "Augustin d’Hippone",
-    annee: 400,
-    anneeTexte: "vers 400",
+    id: "cache-toi",
+    titre: "Cache-toi",
+    auteur: "Flarin Kanto",
     theme: "chretiens",
     envies: ["mediter"],
     appreciation: 5,
-    libelle: "Un classique de l’âme",
-    niveau: "Exigeant",
-    resume: "Le récit intime d’une quête de vérité, écrit comme une longue prière adressée à Dieu.",
+    libelle: "Pour les saisons cachées",
+    niveau: "Accessible",
+    une: true,
+    resume: "Et si le fait que Dieu te cache n’était pas un rejet, un retard ou un oubli, mais plutôt une étape indispensable à ta préparation ?",
     presentation: [
-      "Augustin y relit sa jeunesse, ses errances, ses passions et ses recherches intellectuelles jusqu’à sa conversion. Mais le livre est bien plus qu’une autobiographie : c’est une méditation sur le temps, la mémoire et le désir.",
-      "Seize siècles plus tard, sa célèbre intuition — « notre cœur est sans repos tant qu’il ne repose en toi » — parle encore à chacun."
+      "À travers l’histoire du prophète Élie, l’auteur nous fait découvrir une dimension profonde de la pédagogie divine : Dieu travaille d’abord en nous avant de travailler par nous. Avant de nous exposer à la visibilité, il nous conduit parfois dans des saisons de retrait, de solitude et de formation, non pour nous diminuer, mais pour nous façonner.",
+      "Ce livre nous enseigne que les saisons cachées ont un but : apprendre à dépendre totalement de Dieu, reconnaître sa voix, développer l’obéissance, cultiver la prière, gérer la gloire, grandir dans le contentement et la générosité, comprendre les temps et les lieux de préparation, et surtout apprendre à attendre le moment choisi par Dieu.",
+      "À travers 12 raisons pour lesquelles Dieu nous cache avant de nous exposer, l’auteur nous rappelle une vérité essentielle : Dieu n’est pas un gaspilleur, mais un investisseur. Chaque saison a une leçon, chaque lieu a une fonction et chaque promesse nécessite une préparation.",
+      "Ne méprise donc pas le torrent de Kerith, car ce qui ressemble aujourd’hui à une saison d’invisibilité peut être le laboratoire de ta prochaine dimension."
     ],
-    pourquoi: "Pour découvrir l’une des voix fondatrices de la spiritualité chrétienne, d’une étonnante modernité.",
-    pourQui: "Les lecteurs prêts à prendre leur temps, un chapitre à la fois."
+    pourquoi: "Si tu traverses une saison où tout semble silencieux, où les portes tardent à s’ouvrir et où Dieu semble te mettre à l’écart, ce livre est certainement une lecture qui pourrait transformer ta perception de cette saison. Avant de te rendre visible aux yeux des hommes, Dieu veut d’abord te rendre solide dans le secret. Apprends à te laisser former avant de chercher à être exposé !",
+    citation: "Cache-toi : parce que les saisons cachées préparent souvent les grandes manifestations."
   },
   {
-    id: "le-prix-de-la-grace",
-    titre: "Le Prix de la grâce",
-    auteur: "Dietrich Bonhoeffer",
-    annee: 1937,
+    id: "l-autorite-spirituelle",
+    titre: "L’Autorité spirituelle",
+    auteur: "Watchman Nee",
     theme: "chretiens",
     envies: ["mediter", "debattre"],
     appreciation: 5,
-    libelle: "À méditer longtemps",
+    libelle: "Lecture qui bouscule",
     niveau: "Intermédiaire",
-    une: true,
-    resume: "Une méditation exigeante sur le Sermon sur la montagne et sur ce que coûte vraiment le fait de suivre le Christ.",
+    resume: "Et si la vraie autorité commençait par savoir s’incliner ?",
     presentation: [
-      "Pasteur et théologien allemand, Dietrich Bonhoeffer écrit ce livre alors que l’Église de son pays est mise à l’épreuve par le régime nazi. Il y oppose la « grâce à bon marché », qui n’engage à rien, à la grâce qui transforme toute une vie.",
-      "Son commentaire du Sermon sur la montagne — où résonnent les paroles sur le sel de la terre et la lumière du monde — est un appel à une foi incarnée et courageuse."
+      "Nous évoluons tous les jours au milieu d’influences multiples : pressions sociales, décisions politiques, dynamiques de groupe ou convictions spirituelles. Face à ces forces, beaucoup cherchent à s’imposer ou, au contraire, se sentent écrasés.",
+      "Dans L’Autorité spirituelle, Watchman Nee bouscule nos réflexes habituels. En s’appuyant sur la parole de Jésus aux disciples (« Je vous ai donné le pouvoir de marcher sur les serpents et les scorpions… »), il rappelle que le croyant reçoit une autorité déléguée. Mais il met aussitôt en garde : mal comprise ou mal exercée, même une bonne chose peut devenir destructrice.",
+      "Ce livre captivant explore une question décisive : comment exercer une autorité juste, équilibrée et féconde quand on n’a pas d’abord appris à reconnaître et respecter l’autorité ?"
     ],
-    pourquoi: "Parce que la vie même de son auteur donne un poids unique à chacune de ses pages.",
-    pourQui: "Celles et ceux qui veulent relier foi et engagement."
+    pourquoi: "Une lecture directe, parfois dérangeante, indispensable pour quiconque s’interroge sur le pouvoir, l’obéissance et la maturité spirituelle."
   },
   {
-    id: "la-force-d-aimer",
-    titre: "La Force d’aimer",
-    auteur: "Martin Luther King",
-    annee: 1963,
+    id: "le-vrai-serviteur-de-dieu",
+    titre: "Le vrai serviteur de Dieu",
+    auteur: "Watchman Nee",
     theme: "chretiens",
-    envies: ["mediter", "debattre"],
-    appreciation: 4,
-    libelle: "Lecture qui relève",
+    envies: ["mediter"],
+    appreciation: 5,
+    libelle: "À méditer",
     niveau: "Accessible",
-    resume: "Des sermons où la foi devient force de justice, de non-violence et de réconciliation.",
+    resume: "Servir Dieu, est-ce vraiment une affaire de micro et de visibilité ?",
     presentation: [
-      "Rassemblés au cœur du combat pour les droits civiques, ces sermons montrent comment l’Évangile nourrit l’engagement de Martin Luther King : aimer ses ennemis, résister sans haïr, espérer contre toute attente.",
-      "Une parole à la fois spirituelle et profondément politique, qui garde toute sa force aujourd’hui."
+      "Pendant longtemps, beaucoup imaginent que servir Dieu consiste surtout à prêcher, chanter, animer ou tenir un rôle visible. Ces engagements sont précieux, mais réduire le service à ce qui se voit passerait à côté de l’essentiel.",
+      "Dans Le vrai serviteur de Dieu, Watchman Nee ramène la question à son fondement : qu’est-ce qu’un véritable serviteur aux yeux de Dieu ? Loin de la recherche de reconnaissance ou de prestige, il montre que le vrai service naît d’une vie alignée sur la volonté de Dieu, souvent dans l’obéissance discrète et la transformation intérieure."
     ],
-    pourquoi: "Pour voir comment une foi vivante peut éclairer les combats d’une société.",
-    pourQui: "Tous les lecteurs, croyants ou non, sensibles aux questions de justice."
+    pourquoi: "Un livre profond et éclairant pour toute personne qui désire servir sincèrement, mais qui s’interroge sur la bonne posture et les vraies motivations."
   },
   {
-    id: "les-miserables",
-    titre: "Les Misérables",
-    auteur: "Victor Hugo",
-    annee: 1862,
+    id: "harriet-tubman",
+    titre: "Harriet Tubman",
+    auteur: "",
     theme: "romans",
-    envies: ["evader", "mediter"],
+    envies: ["evader", "decouvrir"],
     appreciation: 5,
-    libelle: "Un monument",
-    niveau: "Intermédiaire",
-    une: true,
-    resume: "La rédemption de Jean Valjean, et une immense fresque sur la misère, la justice et la miséricorde.",
-    presentation: [
-      "Tout commence par un geste de pardon : celui de Mgr Myriel envers un ancien bagnard. Ce geste va bouleverser la vie de Jean Valjean et le lancer sur un chemin de conversion, poursuivi sans relâche par l’inspecteur Javert.",
-      "Roman d’aventure, roman social et roman spirituel, Les Misérables interroge la loi et la grâce, la chute et le relèvement."
-    ],
-    pourquoi: "Parce qu’il montre, mieux que bien des traités, la puissance transformatrice de la bonté.",
-    pourQui: "Les lecteurs qui aiment les grandes fresques — et ceux qui n’ont vu que les adaptations."
-  },
-  {
-    id: "pleure-o-pays-bien-aime",
-    titre: "Pleure, ô pays bien-aimé",
-    auteur: "Alan Paton",
-    annee: 1948,
-    theme: "romans",
-    envies: ["evader", "comprendre"],
-    appreciation: 4,
-    libelle: "Lecture bouleversante",
-    niveau: "Accessible",
-    resume: "Un vieux pasteur zoulou part à Johannesburg à la recherche de son fils, dans une Afrique du Sud déchirée.",
-    presentation: [
-      "Le révérend Stephen Kumalo quitte son village pour retrouver son fils parti à la ville. Ce qu’il découvre va croiser le destin d’un riche propriétaire blanc, et ouvrir un chemin inattendu de compassion.",
-      "Écrit dans une langue d’une grande beauté, ce roman est un cri d’amour pour un pays et un appel à la réconciliation."
-    ],
-    pourquoi: "Pour sa langue poétique et sa foi discrète, qui éclaire sans jamais faire la leçon.",
-    pourQui: "Celles et ceux qui aiment les romans où l’intime rejoint l’histoire."
-  },
-  {
-    id: "gilead",
-    titre: "Gilead",
-    auteur: "Marilynne Robinson",
-    annee: 2004,
-    theme: "romans",
-    envies: ["mediter", "evader"],
-    appreciation: 4,
-    libelle: "Lecture apaisante",
-    niveau: "Intermédiaire",
-    resume: "La lettre d’un vieux pasteur à son jeune fils : un roman lumineux sur la grâce de l’ordinaire.",
-    presentation: [
-      "Dans une petite ville de l’Iowa, le révérend John Ames, se sachant bientôt mourant, écrit à son fils encore enfant. Il lui raconte sa famille, sa foi, ses doutes, et l’émerveillement devant la beauté simple du monde.",
-      "Couronné par le prix Pulitzer, ce roman contemplatif se lit comme une prière tranquille."
-    ],
-    pourquoi: "Parce qu’il apprend à regarder chaque jour comme un don.",
-    pourQui: "Les lecteurs qui aiment les livres lents et habités."
-  },
-  {
-    id: "de-la-democratie-en-amerique",
-    titre: "De la démocratie en Amérique",
-    auteur: "Alexis de Tocqueville",
-    annee: 1835,
-    anneeTexte: "1835–1840",
-    theme: "politique",
-    envies: ["comprendre", "debattre"],
-    appreciation: 5,
-    libelle: "Toujours d’actualité",
-    niveau: "Exigeant",
-    resume: "Un regard visionnaire sur la démocratie, ses promesses et ses fragilités.",
-    presentation: [
-      "Envoyé aux États-Unis pour étudier le système pénitentiaire, le jeune Tocqueville en revient avec une analyse d’une ampleur inédite sur la société démocratique : l’égalité, les associations, la religion, la liberté de la presse.",
-      "Il y pressent aussi les dangers propres aux démocraties, comme l’individualisme ou la « tyrannie de la majorité »."
-    ],
-    pourquoi: "Pour comprendre d’où viennent nombre de nos débats contemporains.",
-    pourQui: "Celles et ceux qui veulent penser la politique en profondeur."
-  },
-  {
-    id: "un-long-chemin-vers-la-liberte",
-    titre: "Un long chemin vers la liberté",
-    auteur: "Nelson Mandela",
-    annee: 1994,
-    theme: "politique",
-    envies: ["decouvrir", "comprendre"],
-    appreciation: 5,
-    libelle: "Lecture qui inspire",
+    libelle: "Récit bouleversant",
     niveau: "Accessible",
     une: true,
-    resume: "L’autobiographie d’un homme qui a traversé vingt-sept ans de prison sans renoncer à la réconciliation.",
+    resume: "Comment une seule femme, née dans l’esclavage et sans aucune ressource, a-t-elle pu défier tout un système et libérer des dizaines de vies ?",
     presentation: [
-      "De son enfance dans le Transkei à son élection à la présidence de l’Afrique du Sud, Nelson Mandela retrace son combat contre l’apartheid, ses années de détention à Robben Island et la longue maturation de sa pensée politique.",
-      "Un témoignage sur le courage, la patience et la force du pardon dans l’histoire d’un peuple."
+      "On connaît parfois le nom d’Harriet Tubman, surnommée « la Moïse de son peuple », mais on mesure rarement l’ampleur réelle de son courage et de son génie stratégique.",
+      "Après avoir fui l’esclavage au péril de sa vie, elle refuse de savourer seule sa liberté. Elle retourne à plusieurs reprises en territoire ennemi pour guider d’autres captifs vers le Nord via le célèbre Underground Railroad (le chemin de fer clandestin), sans jamais perdre un seul passager.",
+      "Plonger dans l’histoire d’Harriet Tubman, c’est découvrir un récit haletant de résilience, de foi et de détermination absolue."
     ],
-    pourquoi: "Parce qu’il rappelle que l’engagement politique peut être porté par une grande hauteur morale.",
-    pourQui: "Tous les lecteurs, et particulièrement les plus jeunes."
+    pourquoi: "Une lecture bouleversante qui rappelle jusqu’où une conviction profonde peut mener un être humain face à l’injustice."
   },
   {
-    id: "1984",
-    titre: "1984",
-    auteur: "George Orwell",
-    annee: 1949,
-    theme: "politique",
-    envies: ["debattre", "evader"],
-    appreciation: 4,
-    libelle: "À mettre en discussion",
-    niveau: "Accessible",
-    resume: "Le roman d’un monde où la vérité elle-même est contrôlée : une alerte toujours vive.",
-    presentation: [
-      "Winston Smith travaille au ministère de la Vérité, où l’on réécrit sans cesse le passé. Sous l’œil de Big Brother, il tente de préserver un espace de pensée libre.",
-      "Plus qu’une dystopie, 1984 est une réflexion sur le langage, la mémoire et la liberté intérieure."
-    ],
-    pourquoi: "Pour aiguiser son esprit critique face aux manipulations du langage et de l’information.",
-    pourQui: "Les lecteurs qui aiment les romans d’idées."
-  },
-  {
-    id: "pensees",
-    titre: "Pensées",
-    auteur: "Blaise Pascal",
-    annee: 1670,
-    theme: "culture",
-    envies: ["mediter", "debattre"],
-    appreciation: 5,
-    libelle: "À lire lentement",
-    niveau: "Exigeant",
-    resume: "Les fragments d’un génie qui voulait défendre la foi chrétienne auprès des esprits sceptiques.",
-    presentation: [
-      "Publiées après sa mort, les Pensées rassemblent les notes de Pascal pour une apologie du christianisme restée inachevée. On y croise le « roseau pensant », le divertissement, le fameux pari, et des fulgurances sur la grandeur et la misère de l’homme.",
-      "Un texte majeur de la philosophie et de la littérature française, qui se lit par petites touches."
-    ],
-    pourquoi: "Parce que Pascal parle à la raison comme au cœur, et que ses questions sont les nôtres.",
-    pourQui: "Les esprits curieux, croyants ou sceptiques."
-  },
-  {
-    id: "voir-le-voir",
-    titre: "Voir le voir",
-    auteur: "John Berger",
-    annee: 1972,
+    id: "inventeurs-et-savants-noirs",
+    titre: "Inventeurs et savants noirs",
+    auteur: "Yves Antoine",
     theme: "culture",
     envies: ["decouvrir", "comprendre"],
-    appreciation: 4,
+    appreciation: 5,
     libelle: "Regard renouvelé",
     niveau: "Accessible",
-    resume: "Pour apprendre à voir autrement les images qui façonnent nos imaginaires.",
+    une: true,
+    resume: "Et si les grands noms de la science et de l’invention que vous croisez au quotidien avaient des visages oubliés ?",
     presentation: [
-      "Né d’une série télévisée de la BBC, ce petit livre a changé la manière de regarder la peinture et la publicité. John Berger montre comment notre regard est toujours façonné par ce que nous savons et croyons.",
-      "Un essai court et stimulant, pour ne plus jamais regarder une image de la même façon."
+      "On associe trop souvent les grandes réussites noires à la musique, au sport ou à la scène, comme si l’histoire des sciences et des techniques s’était écrite ailleurs.",
+      "Dans Inventeurs et savants noirs, Yves Antoine lève le voile sur des trajectoires méconnues, parfois freinées par les préjugés ou le manque de reconnaissance, mais marquantes par leur ingéniosité. À travers des portraits vivants et accessibles, le livre invite à reconsidérer l’histoire des savoirs et à découvrir des figures qui ont contribué à façonner notre monde moderne."
     ],
-    pourquoi: "Pour développer un regard plus libre et plus attentif dans un monde saturé d’images.",
-    pourQui: "Tous les curieux d’art, sans connaissances préalables."
+    pourquoi: "Une lecture stimulante et nécessaire pour élargir ses repères culturels, nourrir sa curiosité et questionner ce que l’on croit savoir de l’histoire des inventions."
   },
   {
-    id: "histoire-de-l-art",
-    titre: "Histoire de l’art",
-    auteur: "Ernst Gombrich",
-    annee: 1950,
-    theme: "culture",
-    envies: ["decouvrir"],
-    appreciation: 4,
-    libelle: "Une porte d’entrée",
-    niveau: "Accessible",
-    resume: "Le grand récit de l’art, des grottes préhistoriques à l’époque moderne, raconté avec clarté.",
-    presentation: [
-      "Devenu un classique dans le monde entier, ce livre raconte l’histoire de l’art comme une aventure continue, où chaque génération répond à la précédente.",
-      "Gombrich écrit pour être compris de tous : un compagnon idéal pour visiter un musée ou découvrir l’art sacré."
-    ],
-    pourquoi: "Parce qu’il donne des repères solides et l’envie de regarder les œuvres de près.",
-    pourQui: "Les lecteurs qui veulent une vue d’ensemble, sans jargon."
-  },
-  {
-    id: "decouvrir-un-sens-a-sa-vie",
-    titre: "Découvrir un sens à sa vie",
-    auteur: "Viktor E. Frankl",
-    annee: 1946,
+    id: "parfois-on-gagne-parfois-on-apprend",
+    titre: "Parfois on gagne, parfois on apprend",
+    auteur: "John C. Maxwell",
     theme: "societe",
-    envies: ["mediter", "comprendre"],
+    envies: ["comprendre", "mediter"],
     appreciation: 5,
     libelle: "Lecture qui relève",
     niveau: "Accessible",
-    resume: "Un psychiatre rescapé des camps témoigne : même au cœur de l’épreuve, l’homme peut trouver un sens.",
+    une: true,
+    resume: "Et si vos pires échecs étaient vos meilleurs professeurs ?",
     presentation: [
-      "Viktor Frankl raconte d’abord son expérience des camps de concentration, puis expose la logothérapie, l’approche qu’il a développée : ce qui nous fait tenir, c’est la recherche d’un sens.",
-      "Un livre bref et profond, qui a aidé des millions de lecteurs à traverser leurs propres épreuves."
+      "Nous vivons dans une culture où tout le monde met en avant ses réussites et cache soigneusement ses faux pas. Parler ouvertement de ses échecs semble souvent impensable, tant la peur de tomber nous paralyse.",
+      "Dans Parfois on gagne, parfois on apprend, John C. Maxwell propose un changement de perspective radical : un échec n’est jamais une impasse tant qu’il devient une leçon. À travers des exemples concrets et des principes accessibles, il montre comment transformer chaque revers en tremplin de maturité, d’humilité et de progression durable."
     ],
-    pourquoi: "Parce qu’il ouvre un chemin d’espérance sans jamais minimiser la souffrance.",
-    pourQui: "Toute personne en quête de sens, à n’importe quel moment de sa vie."
-  },
-  {
-    id: "resonance",
-    titre: "Résonance",
-    auteur: "Hartmut Rosa",
-    annee: 2016,
-    theme: "societe",
-    envies: ["comprendre", "debattre"],
-    appreciation: 4,
-    libelle: "À lire lentement",
-    niveau: "Exigeant",
-    resume: "Une réflexion sensible sur l’accélération, l’écoute et la qualité de nos relations au monde.",
-    presentation: [
-      "Après avoir analysé l’accélération de nos sociétés, le sociologue Hartmut Rosa propose une piste : la « résonance », cette relation vivante où le monde nous touche et où nous lui répondons.",
-      "Nature, art, travail, amitié, religion : l’auteur explore les lieux où une vie bonne devient possible."
-    ],
-    pourquoi: "Pour mettre des mots sur le sentiment de saturation de nos vies, et entrevoir une autre manière d’habiter le monde.",
-    pourQui: "Les lecteurs prêts pour un essai dense mais éclairant."
-  },
-  {
-    id: "l-enracinement",
-    titre: "L’Enracinement",
-    auteur: "Simone Weil",
-    annee: 1949,
-    theme: "societe",
-    envies: ["debattre", "mediter"],
-    appreciation: 4,
-    libelle: "À mettre en discussion",
-    niveau: "Exigeant",
-    resume: "Une pensée puissante sur les besoins de l’âme et les conditions d’une société juste.",
-    presentation: [
-      "Écrit à Londres en 1943, peu avant sa mort, ce texte devait aider à penser la reconstruction de la France. Simone Weil y décrit les « besoins de l’âme » — ordre, liberté, responsabilité, vérité — et le mal du déracinement.",
-      "Philosophe, militante et mystique, elle livre une réflexion où le spirituel et le politique ne se séparent jamais."
-    ],
-    pourquoi: "Parce qu’il relie avec audace la vie intérieure et la vie de la cité.",
-    pourQui: "Les lecteurs qui aiment les pensées fortes et singulières."
+    pourquoi: "Un livre inspirant et déculpabilisant pour tous ceux qui veulent oser davantage, rebondir plus vite et ne plus laisser la peur de perdre dicter leurs choix."
   }
 ];
 
 /* ---------- Sélections éditoriales ---------- */
 MV.SELECTIONS = [
   {
-    id: "sel-et-lumiere",
-    titre: "Sel et lumière : habiter le monde avec espérance",
-    citation: "« Lire, c’est prêter son regard à une autre conscience, puis revenir au monde un peu plus vaste. »",
-    texte: "Quatre lectures pour celles et ceux qui veulent tenir ensemble la vie intérieure et l’attention au monde : être sel qui donne du goût, lumière qui éclaire sans éblouir.",
-    livres: ["gilead", "decouvrir-un-sens-a-sa-vie", "resonance", "la-force-d-aimer"],
+    id: "grandir-dans-le-secret",
+    titre: "Grandir dans le secret",
+    citation: "« Ton Père, qui voit dans le secret, te le rendra. » — Matthieu 6:6",
+    texte: "Trois lectures pour celles et ceux qui veulent servir avec justesse : se laisser former avant d’être exposé, comprendre l’autorité, et retrouver le sens du vrai service.",
+    livres: ["cache-toi", "le-vrai-serviteur-de-dieu", "l-autorite-spirituelle"],
     une: true
   },
   {
-    id: "foi-et-engagement",
-    titre: "Foi et engagement",
-    citation: "« Que votre lumière luise ainsi devant les hommes. » — Matthieu 5:16",
-    texte: "Des femmes et des hommes dont la conviction a façonné l’action : quand croire devient une manière de se tenir debout dans l’histoire.",
-    livres: ["le-prix-de-la-grace", "un-long-chemin-vers-la-liberte", "la-force-d-aimer", "l-enracinement"]
-  },
-  {
-    id: "grands-classiques",
-    titre: "Les grands classiques à (re)découvrir",
-    citation: "« Un classique est un livre qui n’a jamais fini de dire ce qu’il a à dire. » — Italo Calvino",
-    texte: "Ils ont traversé les siècles et continuent de parler à notre époque. Une invitation à revenir aux sources.",
-    livres: ["les-miserables", "les-confessions", "pensees", "de-la-democratie-en-amerique"]
+    id: "des-vies-qui-eclairent",
+    titre: "Des vies qui éclairent",
+    citation: "« Vous êtes la lumière du monde. » — Matthieu 5:14",
+    texte: "Des parcours qui ont refusé la fatalité : une femme qui a libéré des dizaines de vies, des inventeurs oubliés, et une invitation à faire de chaque échec une leçon.",
+    livres: ["harriet-tubman", "inventeurs-et-savants-noirs", "parfois-on-gagne-parfois-on-apprend"]
   }
 ];
+
+/* ---------- Podcasts ----------
+   Pour ajouter un épisode :
+   { titre, invite, livre (id d'un livre, facultatif), date: "2027-02-15",
+     description, lien: "https://..." (Spotify, YouTube, Deezer…) }
+*/
+MV.PODCASTS = [];
 
 /* ---------- Versets (Louis Segond 1910) ---------- */
 MV.VERSETS = [

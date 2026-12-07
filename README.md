@@ -24,6 +24,7 @@ Puis ouvrir http://localhost:8000.
 | Ma liste (favoris) | `ma-liste.html` |
 | À propos, démarche, fondatrice | `a-propos.html` |
 | Méthode de recommandation | `methode.html` |
+| Podcast | `podcast.html` (épisodes dans `MV.PODCASTS`, `js/data.js`) |
 | Contact | `contact.html` |
 | Politique de confidentialité | `confidentialite.html` |
 
@@ -44,6 +45,7 @@ css/style.css     Styles (palette, typographie, composants)
 js/data.js        Contenus
 js/app.js         En-tête, pied de page, recherche, ma liste, verset du jour
 assets/img/       Emblème du logo, favicon
+assets/fonts/     Polices hébergées sur le site (Fraunces, Work Sans)
 ```
 
 ## Logo

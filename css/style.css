@@ -462,12 +462,11 @@ p { margin: 0 0 1em; }
 }
 .editorial h3 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
 .editorial-livres {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 120px)); justify-content: center; gap: 1rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
   margin: 1.75rem auto 2rem;
 }
-.editorial-livres a { color: inherit; transition: transform .25s; }
+.editorial-livres a { color: inherit; transition: transform .25s; width: 120px; }
 .editorial-livres a:hover { transform: translateY(-4px); }
-@media (max-width: 560px) { .editorial-livres { grid-template-columns: repeat(2, minmax(0, 120px)); } }
 
 /* ---------- Pied de page ---------- */
 .pied {
@@ -631,3 +630,10 @@ p { margin: 0 0 1em; }
   font-size: .8rem; padding: .5rem var(--gouttiere); line-height: 1.4;
 }
 .bandeau-test strong { color: var(--peche-clair); }
+
+/* Podcast */
+.grille-episodes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.episode h3 { font-size: 1.15rem; margin-bottom: .25rem; }
+.episode .auteur { color: var(--gris); font-size: .9rem; }
+.episode p { font-size: .9rem; }
+.episode-date { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--prune); margin-bottom: .5rem; }

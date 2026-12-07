@@ -11,9 +11,9 @@
   <meta name="theme-color" content="#754D70">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/work-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="livre">
@@ -50,7 +50,8 @@
         return;
       }
       var t = MV.theme(l.theme);
-      document.title = l.titre + " — " + l.auteur + " | MELACH VE’OR";
+      var titreAuteur = l.titre + (l.auteur ? " — " + l.auteur : "");
+      document.title = titreAuteur + " | MELACH VE’OR";
       var meta = document.querySelector('meta[name="description"]');
       if (meta) meta.setAttribute("content", l.resume);
 
@@ -71,9 +72,9 @@
           '<article>' +
             '<span class="etiquette">' + MV.echapper(t.nom) + '</span>' +
             '<h1>' + MV.echapper(l.titre) + '</h1>' +
-            '<p class="auteur">' + MV.echapper(l.auteur) + '</p>' +
+            (l.auteur ? '<p class="auteur">' + MV.echapper(l.auteur) + '</p>' : '') +
             '<div class="fiche-meta">' +
-              '<span>Parution : <strong>' + MV.echapper(l.anneeTexte || l.annee) + '</strong></span>' +
+              ((l.anneeTexte || l.annee) ? '<span>Parution : <strong>' + MV.echapper(l.anneeTexte || l.annee) + '</strong></span>' : '') +
               '<span>Niveau : <strong>' + MV.echapper(l.niveau) + '</strong></span>' +
             '</div>' +
             '<p class="appreciation" style="margin:0 0 1.25rem">' + MV.points(l.appreciation) + '<span><span class="sr-only">Appréciation ' + l.appreciation + ' sur 5 : </span>' + MV.echapper(l.libelle) + '</span></p>' +
@@ -82,13 +83,14 @@
               '<p style="font-family:var(--serif);font-size:1.2rem;color:var(--encre);line-height:1.5">' + MV.echapper(l.resume) + '</p>' +
               '<h2>Présentation</h2>' + l.presentation.map(function (p) { return '<p>' + MV.echapper(p) + '</p>'; }).join("") +
               '<div class="fiche-encart-pourquoi"><h2>Pourquoi le lire ?</h2><p>' + MV.echapper(l.pourquoi) + '</p>' +
-              '<p><strong style="color:var(--encre)">Pour qui ?</strong> ' + MV.echapper(l.pourQui) + '</p></div>' +
+              (l.pourQui ? '<p><strong style="color:var(--encre)">Pour qui ?</strong> ' + MV.echapper(l.pourQui) + '</p>' : '') + '</div>' +
+              (l.citation ? '<blockquote>' + MV.echapper(l.citation) + '</blockquote>' : '') +
             '</div>' +
           '</article>' +
         '</div>';
 
       document.getElementById("partager").addEventListener("click", function () {
-        var data = { title: l.titre + " — " + l.auteur, text: "Une lecture recommandée par MELACH VE’OR : " + l.titre + " (" + l.auteur + ")", url: location.href };
+        var data = { title: titreAuteur, text: "Une lecture recommandée par MELACH VE’OR : " + titreAuteur, url: location.href };
         if (navigator.share) { navigator.share(data).catch(function () {}); }
         else { MV.copier(location.href).then(function () { MV.toast("Lien copié"); }, function () { MV.toast("Impossible de copier le lien"); }); }
       });

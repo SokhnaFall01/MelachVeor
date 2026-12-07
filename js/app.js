@@ -119,7 +119,7 @@
   function couverture(l, classe) {
     return '<div class="couverture ' + (classe || "") + '" data-theme="' + l.theme + '" aria-hidden="true">' +
       '<span class="couverture-titre">' + echapper(l.titre) + "</span>" +
-      '<span class="couverture-auteur">' + echapper(l.auteur) + "</span></div>";
+      (l.auteur ? '<span class="couverture-auteur">' + echapper(l.auteur) + "</span>" : "") + "</div>";
   }
   MV.couverture = couverture;
 
@@ -131,7 +131,7 @@
       '<div class="carte-livre-corps">' +
         '<span class="etiquette">' + echapper(t ? t.nom : "") + "</span>" +
         '<h3><a class="carte-livre-lien" href="' + url + '">' + echapper(l.titre) + "</a></h3>" +
-        '<p class="auteur">' + echapper(l.auteur) + "</p>" +
+        (l.auteur ? '<p class="auteur">' + echapper(l.auteur) + "</p>" : "") +
         '<p class="resume">' + echapper(l.resume) + "</p>" +
         '<p class="appreciation">' + points(l.appreciation) + '<span><span class="sr-only">Appréciation ' + l.appreciation + " sur 5 : </span>" + echapper(l.libelle) + "</span></p>" +
         '<button type="button" class="btn btn-doux btn-bloc" data-basculer-liste="' + l.id + '"></button>' +
@@ -167,6 +167,7 @@
           lienNav("decouvrir.html", "Découvrir", "decouvrir") +
           lienNav("thematiques.html", "Thématiques", "thematiques") +
           lienNav("selections.html", "Sélections", "selections") +
+          lienNav("podcast.html", "Podcast", "podcast") +
           lienNav("a-propos.html", "À propos", "a-propos") +
         "</ul></nav>" +
         '<div class="entete-actions">' +
@@ -202,6 +203,7 @@
             '<li><a href="a-propos.html">À propos</a></li>' +
             '<li><a href="a-propos.html#demarche">Notre démarche</a></li>' +
             '<li><a href="methode.html">Méthode de recommandation</a></li>' +
+            '<li><a href="podcast.html">Podcast</a></li>' +
           "</ul></div>" +
           '<div><h4>Nous écrire</h4><ul>' +
             '<li><a href="contact.html">Contact</a></li>' +
@@ -314,7 +316,7 @@
           '<span class="carte-theme-icone">' + icone(t.icone) + "</span>" +
           "<h3>" + echapper(t.nom) + "</h3>" +
           "<p>" + echapper(grille.hasAttribute("data-longue") ? t.longue : t.description) + "</p>" +
-          '<span class="carte-theme-compte">' + n + " recommandation" + (n > 1 ? "s" : "") + "</span></a>";
+          '<span class="carte-theme-compte">' + (n ? n + " recommandation" + (n > 1 ? "s" : "") : "Bientôt") + "</span></a>";
       }).join("");
     });
   }
@@ -364,7 +366,7 @@
     if (!MV.SITE.versionTest) return;
     var b = document.createElement("div");
     b.className = "bandeau-test";
-    b.innerHTML = "<strong>Version test</strong> — les livres présentés sont provisoires et seront remplacés par la sélection définitive.";
+    b.innerHTML = "<strong>Version test</strong> — le site est en cours de finalisation.";
     document.body.insertBefore(b, document.body.firstChild);
   }
 

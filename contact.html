@@ -11,9 +11,9 @@
   <meta name="theme-color" content="#754D70">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/work-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="contact">
@@ -50,6 +50,7 @@
               <option>Suggérer un livre</option>
               <option>Un retour sur une recommandation</option>
               <option>Proposer une collaboration</option>
+              <option value="Présenter mon livre (podcast)">Présenter mon livre dans le podcast</option>
               <option>Autre</option>
             </select>
           </div>
@@ -91,6 +92,7 @@
       var lien = document.getElementById("email-direct");
       lien.textContent = MV.SITE.emailContact;
       lien.href = "mailto:" + MV.SITE.emailContact;
+      if (MV.param("sujet") === "podcast") form.sujet.value = "Présenter mon livre (podcast)";
 
       function message(type, texte) { retour.className = "message-formulaire " + type; retour.textContent = texte; }
 
@@ -103,13 +105,15 @@
           if (premier) premier.focus();
           return;
         }
-        var donnees = { nom: form.nom.value.trim(), email: form.email.value.trim(), sujet: form.sujet.value, message: form.message.value.trim() };
+        var donnees = { nom: form.nom.value.trim(), email: form.email.value.trim(), sujet: form.sujet.value, message: form.message.value.trim(),
+          _subject: "[MELACH VE’OR] " + form.sujet.value + " — " + form.nom.value.trim(), _template: "table" };
 
         if (MV.SITE.formulaireEndpoint) {
           var btn = form.querySelector("[type=submit]");
           btn.disabled = true; btn.textContent = "Envoi en cours…";
           fetch(MV.SITE.formulaireEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(donnees) })
-            .then(function (r) { if (!r.ok) throw new Error(); form.reset(); message("succes", "Merci ! Votre message a bien été envoyé. Une réponse vous sera apportée dès que possible."); })
+            .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+            .then(function (rep) { if (rep && String(rep.success) === "false") throw new Error(); form.reset(); message("succes", "Merci ! Votre message a bien été envoyé. Une réponse vous sera apportée dès que possible."); })
             .catch(function () { message("erreur", "L’envoi n’a pas abouti. Vous pouvez écrire directement à " + MV.SITE.emailContact + "."); })
             .then(function () { btn.disabled = false; btn.textContent = "Envoyer le message"; });
         } else {
