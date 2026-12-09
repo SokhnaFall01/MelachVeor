@@ -117,6 +117,11 @@
   }
 
   function couverture(l, classe) {
+    // Photo du livre si elle existe (champ « image »), sinon couverture dessinée aux couleurs de la thématique.
+    if (l.image) {
+      return '<div class="couverture couverture-photo ' + (classe || "") + '" data-theme="' + l.theme + '">' +
+        '<img src="' + echapper(l.image) + '" alt="' + echapper(l.titre + (l.auteur ? ", " + l.auteur : "")) + '" loading="lazy"></div>';
+    }
     return '<div class="couverture ' + (classe || "") + '" data-theme="' + l.theme + '" aria-hidden="true">' +
       '<span class="couverture-titre">' + echapper(l.titre) + "</span>" +
       (l.auteur ? '<span class="couverture-auteur">' + echapper(l.auteur) + "</span>" : "") + "</div>";

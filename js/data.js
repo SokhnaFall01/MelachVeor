@@ -76,6 +76,8 @@ MV.ENVIES = [
 /* ---------- Livres ----------
    appreciation : note éditoriale de 1 à 5
    niveau : « Accessible », « Intermédiaire » ou « Exigeant »
+   image : (facultatif) photo du livre, ex. "assets/img/livres/cache-toi.jpg"
+           — sans image, une couverture aux couleurs de la thématique s'affiche.
    liens : (à terme) liens vers les librairies, ex.
      [{ nom: "Ma librairie", url: "https://..." }]
 */

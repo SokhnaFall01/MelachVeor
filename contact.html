@@ -96,6 +96,17 @@
 
       function message(type, texte) { retour.className = "message-formulaire " + type; retour.textContent = texte; }
 
+      function lienMessagerie(d) {
+        var corps = d.message + "\n\n— " + d.nom + " (" + d.email + ")";
+        return "mailto:" + MV.SITE.emailContact + "?subject=" + encodeURIComponent("[MELACH VE’OR] " + d.sujet) + "&body=" + encodeURIComponent(corps);
+      }
+      function proposerMessagerie(d) {
+        var a = document.createElement("a");
+        a.className = "btn btn-secondaire"; a.style.marginTop = ".75rem"; a.style.display = "flex";
+        a.href = lienMessagerie(d); a.textContent = "Envoyer avec ma messagerie";
+        retour.appendChild(a);
+      }
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         if (form._site.value) return; // robot
@@ -113,12 +124,26 @@
           btn.disabled = true; btn.textContent = "Envoi en cours…";
           fetch(MV.SITE.formulaireEndpoint, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(donnees) })
             .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-            .then(function (rep) { if (rep && String(rep.success) === "false") throw new Error(); form.reset(); message("succes", "Merci ! Votre message a bien été envoyé. Une réponse vous sera apportée dès que possible."); })
-            .catch(function () { message("erreur", "L’envoi n’a pas abouti. Vous pouvez écrire directement à " + MV.SITE.emailContact + "."); })
+            .then(function (rep) {
+              if (rep && String(rep.success) === "false") {
+                // Premier envoi : FormSubmit demande d'activer le formulaire via un e-mail envoyé à l'adresse du site.
+                if (/activat/i.test(rep.message || "")) {
+                  message("erreur", "Le formulaire est en cours d’activation. Votre message n’a pas encore pu être transmis : vous pouvez l’envoyer avec votre messagerie.");
+                  proposerMessagerie(donnees);
+                  return;
+                }
+                throw new Error(rep.message || "");
+              }
+              form.reset();
+              message("succes", "Merci ! Votre message a bien été envoyé. Une réponse vous sera apportée dès que possible.");
+            })
+            .catch(function () {
+              message("erreur", "L’envoi n’a pas abouti. Vous pouvez envoyer votre message avec votre messagerie.");
+              proposerMessagerie(donnees);
+            })
             .then(function () { btn.disabled = false; btn.textContent = "Envoyer le message"; });
         } else {
-          var corps = donnees.message + "\n\n— " + donnees.nom + " (" + donnees.email + ")";
-          window.location.href = "mailto:" + MV.SITE.emailContact + "?subject=" + encodeURIComponent("[MELACH VE’OR] " + donnees.sujet) + "&body=" + encodeURIComponent(corps);
+          window.location.href = lienMessagerie(donnees);
           message("succes", "Votre messagerie va s’ouvrir avec votre message prêt à être envoyé.");
         }
       });

@@ -36,6 +36,7 @@ Tous les contenus éditoriaux sont dans **`js/data.js`** :
 - `MV.SELECTIONS` : les sélections éditoriales (`une: true` pour celle de l’accueil).
 - `MV.VERSETS` : les versets du jour (Louis Segond 1910).
 - `MV.SITE` : adresse e-mail de contact et, si besoin, l’adresse d’un service de formulaire.
+- Le champ `image` d’un livre affiche sa photo (fichier à déposer dans `assets/img/livres/`, format portrait 3:4 conseillé).
 - Le champ `liens` d’un livre permet d’ajouter des liens vers des librairies.
 
 ## Structure
